@@ -51,6 +51,13 @@ Ces chiffres mesurent le comportement sur le test tenu à l'écart du dataset CT
 
 Les alertes sont synthétiques. Une note d'audit du projet signale huit alertes dont les preuves textuelles sont faibles ou ambiguës ; cette revue détaillée doit être archivée avec ses justifications avant de traiter les labels comme une vérité terrain solide.
 
+
+### Sensibilité exploratoire au seuil tactique 0,32
+
+À partir de la matrice de probabilités Phase 4 sauvegardée, un recalcul descriptif au seuil 0,32 donne : précision micro 64,52 %, rappel micro 61,54 %, Micro-F1 62,99 %, subset accuracy 46 % (23/50) et Hamming loss 6,71 %. Au seuil 0,50, les valeurs sont respectivement 68,18 %, 46,15 %, 55,05 %, 38 % et 7 %.
+
+Ce calcul est une analyse de sensibilité du seuil sur les mêmes 50 alertes, pas une nouvelle évaluation indépendante ni un seuil optimisé sur OOD. Le résultat officiel Phase 4 reste celui documenté à 0,50. Le seuil 0,32 de Phase 5 est issu de la validation in-distribution. Ne pas choisir un seuil en fonction des labels OOD pour annoncer une performance.
+
 ### Prédictions de l'interface
 
 Une prédiction affichée pour une alerte saisie manuellement ne peut pas être déclarée correcte sans annotation de référence indépendante. Les deux essais de démonstration prouvent que le pipeline renvoie des résultats, pas que ces résultats sont vrais.
