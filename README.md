@@ -65,7 +65,7 @@ Les datasets complets et les checkpoints du modèle ne sont pas inclus dans le d
 - Les résultats OOD ne doivent pas être généralisés aux environnements SOC réels.
 - Les scores du modèle ne sont pas des probabilités de confiance calibrées.
 - Les métriques rapportées doivent encore faire l'objet d'une reproduction indépendante à partir des artefacts expérimentaux originaux.
-- La démonstration Phase 5 a été exécutée avec succès dans Google Colab le 11/12/2026 : chargement des deux checkpoints, vérification des dimensions de sortie, inférence de test et lancement de l'interface Gradio. Cette vérification dans une session Colab ne constitue pas encore une reproduction indépendante dans un environnement vierge.
+- La démonstration Phase 5 a été exécutée avec succès dans Google Colab le 11/12/2026 avant l'audit du seuil tactique : chargement des deux checkpoints, vérification des dimensions de sortie, inférence de test et lancement de l'interface Gradio. Le code a depuis été corrigé pour utiliser le seuil de validation 0,32 ; cette version corrigée doit encore être réexécutée. La vérification initiale ne constitue pas une reproduction indépendante dans un environnement vierge.
 
 ## Vérification locale
 
