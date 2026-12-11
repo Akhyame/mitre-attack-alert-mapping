@@ -1,0 +1,15 @@
+{
+  "model_name": "bert-base-uncased",
+  "max_length": 256,
+  "num_techniques": 529,
+  "num_tactics": 14,
+  "technique_logit_adjustment_alpha": 0.63,
+  "tactic_threshold": 0.5,
+  "batch_size": 8,
+  "device": "auto",
+  "paths": {
+    "data_dir": "data",
+    "technique_checkpoint": "checkpoints/technique_model.pt",
+    "tactic_checkpoint": "checkpoints/tactic_model.pt"
+  }
+}
