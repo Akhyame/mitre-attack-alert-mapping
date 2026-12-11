@@ -10,7 +10,7 @@ Ce dossier regroupe les notebooks de préparation des données, d'entraînement,
 4. `04_Phase4_OOD_Evaluation_Reconstructed_Executed_Colab.ipynb` : copie exécutée dans Colab, avec les sorties enregistrées.
 5. `05_Phase5_Demo_Application.ipynb` : notebook canonique de démonstration Phase 5. C'est le notebook à ouvrir pour lancer l'application.
 
-Le notebook historique `Phase5_Demo_Application.ipynb` à la racine du dépôt est conservé comme archive de travail antérieure. Il ne fait pas partie du parcours principal. La copie strictement identique `Phase5_Demo_Application_Clean.ipynb` a été supprimée pour éviter un doublon.
+L'ancien notebook de démonstration à la racine a été retiré de la branche principale : il contenait un identifiant Google Drive codé en dur et des opérations Drive de déplacement. Le code historique reste consultable dans l'historique Git. Il ne fait pas partie du parcours principal. La copie strictement identique de travail a été supprimée pour éviter un doublon.
 
 ## Vérification de la démonstration Phase 5
 
@@ -20,7 +20,7 @@ L'exécution complète du notebook canonique a été vérifiée dans une session
 - cohérence des mappings : 529 techniques et 14 tactiques ;
 - sorties des modèles : `(1, 529)` pour les techniques et `(1, 14)` pour les tactiques ;
 - test d'inférence réussi sur des alertes de démonstration ;
-- interface Gradio 6.33.0 lancée et testée.
+- interface Gradio 6.33.0 lancée et testée ; le seuil tactique de démonstration est aligné sur 0,32, choisi sur validation.
 
 Cette vérification confirme le fonctionnement dans la session Colab utilisée. Elle ne constitue pas encore une reproduction indépendante dans un environnement vierge. Les avertissements Hugging Face concernant l'absence de token et l'avertissement Gradio sur le déplacement du paramètre `theme` n'ont pas bloqué l'exécution.
 
