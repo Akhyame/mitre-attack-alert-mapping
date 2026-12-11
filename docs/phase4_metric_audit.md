@@ -35,3 +35,7 @@ Run with `python -m unittest discover -s tests -v` from the repository root.
 ## Scope and limitations
 
 This is an artifact-level consistency audit. It does not reproduce the original model inference, training, or the full Phase 2/3 experiments. The 50 OOD alerts are synthetic, not real SIEM telemetry.
+
+## Analyse de sensibilité du seuil tactique (descriptive)
+
+Le recalcul des probabilités Phase 4 sauvegardées au seuil 0,32 donne Micro-F1 62,99 %, précision micro 64,52 %, rappel micro 61,54 %, subset accuracy 46 % et Hamming loss 6,71 %. Le seuil officiel de l'évaluation OOD reste 0,50 (Micro-F1 55,05 %). Le seuil 0,32 provient de la validation in-distribution Phase 3 ; ce recalcul OOD est une analyse de sensibilité seulement, sans optimisation sur le test OOD.
