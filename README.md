@@ -78,4 +78,4 @@ Avant toute publication finale :
 
 ## Statut
 
-Les notebooks et les artefacts documentaires des phases 2 à 5 sont présents dans le dépôt. Le projet nécessite encore une vérification indépendante de la reproductibilité, la résolution de l'écart de métrique Phase 4 et l'implémentation des modules et tests prévus.
+Les notebooks et les artefacts documentaires des phases 2 à 5 sont présents dans le dépôt. L'écart apparent de Macro Average Precision Phase 4 est expliqué par deux périmètres de moyenne et les contrôles de cohérence des artefacts Phase 4 sont disponibles dans `tests/`. La reproduction indépendante de l'ensemble des expériences et l'implémentation des modules applicatifs restent à réaliser.
