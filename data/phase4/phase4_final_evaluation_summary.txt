@@ -32,8 +32,11 @@ Macro Recall: 30.16%
 Macro F1: 34.15%
 Subset Accuracy: 38.00%
 Hamming Loss: 7.00%
-Macro Average Precision: 61.93%
+Macro Average Precision (12 classes with positive examples): 61.93%
+Macro Average Precision (all 14 classes; 2 classes have no positives and AP=0): 53.08%
 Classes with positive examples: 12
+Classes without positive examples: 2
+Note: The executed notebook reports 53.08% because sklearn macro averaging includes all 14 labels; this summary's 61.93% averages only the 12 labels with positive support.
 
 ERROR ANALYSIS
 --------------
