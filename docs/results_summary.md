@@ -22,6 +22,8 @@ These values are transcribed from the project records and must be rechecked agai
 | Tactic | Macro-F1 | 34.15% | 14 tactic labels |
 | Tactic | Subset accuracy | 38% | 50 alerts |
 | Tactic | Hamming loss | 7% | 50 × 14 decisions |
+| Tactic | Macro average precision | 61.93% | 12 of 14 labels with at least one positive example |
+| Tactic | Macro average precision | 53.08% | All 14 labels; the 2 labels with no positives contribute AP=0 |
 
 ## Interpretation cautions
 
@@ -29,4 +31,6 @@ These values are transcribed from the project records and must be rechecked agai
 - Technique Macro-F1 depends on its label universe; the 6.34% value uses the union of 71 observed/predicted labels.
 - The two deployed task models come from different checkpoints.
 - Model scores are not calibrated confidence estimates.
-- Reproduce all metrics from saved predictions before external publication.
+- The two Macro Average Precision values use different averaging universes: 61.93% averages only the 12 labels with positive support; 53.08% averages all 14 labels, including two labels with no positive examples (AP=0). The executed notebook uses the latter convention, which triggers scikit-learn warnings for labels with no positives.
+- This resolves the apparent Phase 4 AP discrepancy; it does not constitute an independent reproduction of every experiment metric.
+- Reproduce all other metrics from original predictions/checkpoints before external publication.
