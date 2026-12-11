@@ -41,7 +41,7 @@ An independent taxonomy audit reported 50 valid technique IDs and no confirmed T
 
 ## Repository contents and current status
 
-- `Phase5_Demo_Application.ipynb`: original Phase 5 notebook, preserved as historical project material. It contains 29 code cells and saved outputs; its visible source has hidden-runtime dependencies and Drive-specific diagnostics.
+- `Phase5_Demo_Application.ipynb`: original Phase 5 notebook, preserved as historical project material. It contains 29 code cells. On 2026-12-11, all 37 saved outputs were removed from the GitHub copy and execution counts reset; the source cells were preserved. Hidden-runtime dependencies and Drive-specific diagnostics in source still require review.
 - `notebooks/Phase5_Demo_Application_Clean.ipynb`: cleaned Phase 5 application notebook. The user reports executing it in a Colab runtime on 2026-12-11: Drive/GPU setup, checkpoint loading, dataset/prior reconstruction, output-shape checks, alert inference, Gradio launch, and a UI prediction test all completed. The notebook committed to GitHub has no saved execution outputs, so this runtime test is user-reported evidence rather than an independently replayable run.
 - `docs/phase5_notebook_audit.md`: static findings on the original notebook and the subsequent clean-notebook test record.
 - `src/` and `tests/`: documentation placeholders only; reusable source modules and automated tests have not yet been added.
@@ -63,8 +63,8 @@ The reported research metrics remain pending independent reproduction from saved
 - Never commit model checkpoints (`.pt`, `.pth`, `.ckpt`), credentials, API tokens, private keys, or personal data.
 - Do not commit the full CTI dataset until its license and redistribution terms have been checked.
 - Synthetic alert CSVs remain excluded by default until reviewed and explicitly selected.
-- Remove notebook outputs that expose secrets, personal information, Drive identifiers, private paths, or unrelated diagnostic data before public release.
-- The original notebook currently contains Google Drive folder/file identifiers in saved outputs. These are not authentication tokens, but they are unnecessary account-specific identifiers; sanitize a public release copy or keep the repository private until review is complete.
+- [x] Remove all 37 saved outputs from the root original notebook on GitHub; execution counts reset (2026-12-11). Source-level Drive paths and assumptions still require review.
+- The GitHub copy of the original notebook no longer contains saved outputs. The removed Drive identifiers were account-specific metadata, not authentication tokens.
 
 ## Reproducibility
 
