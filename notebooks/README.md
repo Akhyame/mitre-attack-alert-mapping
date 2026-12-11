@@ -20,7 +20,7 @@ L'exécution complète du notebook canonique a été vérifiée dans une session
 - cohérence des mappings : 529 techniques et 14 tactiques ;
 - sorties des modèles : `(1, 529)` pour les techniques et `(1, 14)` pour les tactiques ;
 - test d'inférence réussi sur des alertes de démonstration ;
-- interface Gradio 6.33.0 lancée et testée ; le seuil tactique de démonstration est aligné sur 0,32, choisi sur validation.
+- interface Gradio 6.33.0 lancée et testée avant la correction du seuil ; l'audit a ensuite aligné le code sur 0,32, choisi sur validation. La version corrigée doit encore être réexécutée dans Colab.
 
 Cette vérification confirme le fonctionnement dans la session Colab utilisée. Elle ne constitue pas encore une reproduction indépendante dans un environnement vierge. Les avertissements Hugging Face concernant l'absence de token et l'avertissement Gradio sur le déplacement du paramètre `theme` n'ont pas bloqué l'exécution.
 
