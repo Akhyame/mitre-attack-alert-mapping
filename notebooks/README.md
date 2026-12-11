@@ -2,15 +2,15 @@
 
 Ce dossier regroupe les notebooks de préparation des données, d'entraînement, d'évaluation et de démonstration.
 
-## Notebooks principaux
+## Parcours principal
 
-- `01_Phase2_Dataset_Audit.ipynb` : audit et préparation du dataset de la Phase 2.
-- `03_Phase3_Model_Training.ipynb` : entraînement et évaluation des modèles de la Phase 3.
-- `04_Phase4_OOD_Evaluation_Reconstructed.ipynb` : reconstruction documentaire de l'évaluation Phase 4 à partir des artefacts enregistrés ; elle ne relance pas l'entraînement ni l'inférence originale.
-- `04_Phase4_OOD_Evaluation_Reconstructed (1).ipynb` : copie exécutée dans Colab le 11/12/2026, avec les sorties d'exécution enregistrées.
-- `05_Phase5_Demo_Application.ipynb` : notebook canonique de démonstration Phase 5. Son contenu a été remplacé par la version nettoyée et testé dans Google Colab le 11/12/2026.
+1. `01_Phase2_Dataset_Audit.ipynb` : audit et préparation du dataset de la Phase 2.
+2. `03_Phase3_Model_Training.ipynb` : entraînement et évaluation des modèles de la Phase 3.
+3. `04_Phase4_OOD_Evaluation_Reconstructed.ipynb` : reconstruction documentaire de l'évaluation Phase 4 à partir des artefacts sauvegardés ; ne relance pas l'inférence originale.
+4. `04_Phase4_OOD_Evaluation_Reconstructed_Executed_Colab.ipynb` : copie exécutée dans Colab, avec les sorties enregistrées.
+5. `05_Phase5_Demo_Application.ipynb` : notebook canonique de démonstration Phase 5. C'est le notebook à ouvrir pour lancer l'application.
 
-La copie de travail `Phase5_Demo_Application_Clean.ipynb` est conservée comme référence de la version nettoyée. Le notebook historique `Phase5_Demo_Application.ipynb` à la racine du dépôt est conservé séparément.
+Le notebook historique `Phase5_Demo_Application.ipynb` à la racine du dépôt est conservé comme archive de travail antérieure. Il ne fait pas partie du parcours principal. La copie strictement identique `Phase5_Demo_Application_Clean.ipynb` a été supprimée pour éviter un doublon.
 
 ## Vérification de la démonstration Phase 5
 
@@ -19,7 +19,7 @@ L'exécution complète du notebook canonique a été vérifiée dans une session
 - chargement réussi des deux checkpoints BERT ;
 - cohérence des mappings : 529 techniques et 14 tactiques ;
 - sorties des modèles : `(1, 529)` pour les techniques et `(1, 14)` pour les tactiques ;
-- test d'inférence réussi sur une alerte PowerShell ;
+- test d'inférence réussi sur des alertes de démonstration ;
 - interface Gradio 6.33.0 lancée et testée.
 
 Cette vérification confirme le fonctionnement dans la session Colab utilisée. Elle ne constitue pas encore une reproduction indépendante dans un environnement vierge. Les avertissements Hugging Face concernant l'absence de token et l'avertissement Gradio sur le déplacement du paramètre `theme` n'ont pas bloqué l'exécution.
