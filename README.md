@@ -51,7 +51,7 @@ L'évaluation Phase 4 utilise 50 alertes synthétiques. Elle constitue une expé
 
 - `notebooks/` : notebooks des phases 2, 3, 4 et 5, avec leurs statuts précisés dans `notebooks/README.md`. Le notebook de démonstration utilise le seuil tactique 0,32 sélectionné sur validation ; l'évaluation OOD Phase 4 conserve 0,50.
 - `data/phase4/` : alertes synthétiques, prédictions et résultats de l'évaluation OOD.
-- `docs/` : méthodologie, synthèse des résultats, notes d'audit et [plan de présentation technique](docs/presentation_technique.md).
+- `docs/` : méthodologie, synthèse des résultats, [audit technique initial](docs/audit_technique_initial.md), [plan de présentation](docs/presentation_technique.md) et prompts de revue indépendante [Claude](docs/claude_audit_prompt.md) / [Manus](docs/manus_audit_prompt.md).
 - `configs/` : configuration d'exemple sans secrets.
 - `src/` : emplacement prévu pour le code source réutilisable ; aucun module applicatif n'y est encore implémenté.
 - `tests/` : tests de cohérence des artefacts CSV de la Phase 4.
