@@ -1,0 +1,63 @@
+
+PHASE 4 - OUT-OF-DISTRIBUTION EVALUATION
+========================================
+
+Dataset:
+- 50 synthetic SIEM-style alerts
+- 50 unique alerts
+- 529 technique classes in the model
+- 14 tactic classes in the model
+- No model retraining was performed
+
+TECHNIQUE EVALUATION
+--------------------
+Top-1 Accuracy: 12.00%
+Top-5 Accuracy: 36.00%
+Correct Top-1: 6/50
+Correct Top-5: 18/50
+Macro Precision: 5.68%
+Macro Recall: 8.45%
+Macro F1: 6.34%
+Weighted F1: 9.00%
+Mean Top-1 Probability: 0.99%
+
+TACTIC EVALUATION
+-----------------
+Threshold: 0.5 (default evaluation threshold)
+Micro Precision: 68.18%
+Micro Recall: 46.15%
+Micro F1: 55.05%
+Macro Precision: 41.92%
+Macro Recall: 30.16%
+Macro F1: 34.15%
+Subset Accuracy: 38.00%
+Hamming Loss: 7.00%
+Macro Average Precision: 61.93%
+Classes with positive examples: 12
+
+ERROR ANALYSIS
+--------------
+Technique Top-1 errors: 44/50
+Technique Top-5 misses: 32/50
+Tactic exact matches: 19/50
+Alerts with missing tactics: 29/50
+Alerts with extra tactics: 13/50
+
+LIMITATIONS
+-----------
+- The OOD dataset contains synthetic alerts, not real SIEM logs.
+- Phase 2 training data consists of CTI question-answer text,
+  which differs in style and structure from SIEM alerts.
+- The OOD evaluation contains only 50 alerts.
+- The tactic threshold of 0.5 is a default evaluation threshold,
+  not a threshold optimized on the OOD test set.
+- These results measure transfer to a different text format
+  and should not be interpreted as general performance on all SIEM data.
+
+CONCLUSION
+----------
+The model shows limited generalization to synthetic SIEM-style alerts.
+Tactic prediction performs better than exact technique prediction,
+but both tasks show room for improvement.
+The results highlight the domain and format gap between CTI text
+and SIEM alerts.
