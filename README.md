@@ -1,75 +1,79 @@
-# Automatic Mapping of Security Alerts to MITRE ATT&CK
+# Cartographie automatique des alertes vers MITRE ATT&CK
 
-Academic project: **Cartographie automatique des alertes vers MITRE ATT&CK**.
+Projet académique visant à étudier la cartographie automatique de textes de cybersécurité vers les techniques et tactiques MITRE ATT&CK Enterprise.
 
-## Objective
+## Objectif
 
-Explore automatic mapping of cybersecurity text (CTI-style descriptions and SIEM-style alerts) to MITRE ATT&CK Enterprise techniques and tactics using transformer-based text classification.
+Classer des descriptions CTI et des alertes de type SIEM en :
+- techniques MITRE ATT&CK (529 classes) ;
+- tactiques MITRE ATT&CK (14 classes).
 
-## Experimental setup
+## Méthodologie
 
-- Dataset used during development: `sarahwei/cyber_MITRE_CTI_dataset_v15` (Hugging Face).
-- Prepared dataset: 12,999 examples; group-aware train/validation/test split (9,008 / 1,976 / 2,015).
-- Label space: 529 technique classes and 14 tactic classes.
-- Backbone: `bert-base-uncased`, maximum sequence length 256.
-- Technique model: Weighted CrossEntropy with logit adjustment (alpha = 0.63).
-- Tactic model: baseline BCE.
-- The demo loads **two separately trained full BERT checkpoints**. They are not two heads from one jointly selected checkpoint.
+- Dataset de développement : `sarahwei/cyber_MITRE_CTI_dataset_v15` (Hugging Face).
+- Dataset préparé : 12 999 exemples.
+- Séparation par groupes : 9 008 entraînement, 1 976 validation et 2 015 test.
+- Modèle de base : `bert-base-uncased`, longueur maximale 256 tokens.
+- Prédiction des techniques : Weighted CrossEntropy avec logit adjustment (alpha = 0,63).
+- Prédiction des tactiques : Baseline BCE.
+- L'application utilise deux checkpoints BERT entraînés séparément, et non un seul modèle partagé avec deux têtes.
 
-## Reported evaluation — pending independent reproduction
+## Résultats rapportés
 
-### In-distribution test
+### Évaluation sur le jeu de test (in-distribution)
 
-- Technique Top-1 accuracy: 47.59%.
-- Technique Top-5 accuracy: 68.34%.
-- Technique Macro-F1: 17.45% over 298 eligible classes.
-- Tactic Micro-F1: 83.36%.
+| Cible | Métrique | Résultat |
+|---|---|---:|
+| Techniques | Top-1 accuracy | 47,59 % |
+| Techniques | Top-5 accuracy | 68,34 % |
+| Techniques | Macro-F1 (298 classes éligibles) | 17,45 % |
+| Tactiques | Micro-F1 | 83,36 % |
 
-### Synthetic out-of-distribution evaluation
+### Évaluation OOD — alertes SIEM synthétiques
 
-A set of 50 synthetic SIEM-style alerts was used. This is a limited style/domain-shift experiment, not a benchmark of real production SIEM data.
+L'évaluation Phase 4 utilise 50 alertes synthétiques. Elle constitue une expérience exploratoire de changement de domaine et de style, et non une validation sur des journaux SIEM réels.
 
-- Technique Top-1 accuracy: 12%.
-- Technique Top-5 accuracy: 36%.
-- Technique Macro-F1: 6.34% over the union of 71 observed/predicted labels.
-- Tactic Micro-F1: 55.05%.
-- Tactic Macro-F1: 34.15%.
-- Tactic subset accuracy: 38%.
-- Tactic Hamming loss: 7%.
+| Cible | Métrique | Résultat |
+|---|---|---:|
+| Techniques | Top-1 accuracy | 12 % |
+| Techniques | Top-5 accuracy | 36 % |
+| Techniques | Macro-F1 | 6,34 % |
+| Tactiques | Micro-F1 | 55,05 % |
+| Tactiques | Macro-F1 | 34,15 % |
+| Tactiques | Subset accuracy | 38 % |
+| Tactiques | Hamming loss | 7 % |
 
-An independent taxonomy audit reported 50 valid technique IDs and no confirmed Technique–Tactic association errors; eight alerts were flagged for weak or ambiguous textual evidence. The audit copy was not checksum-verified against the Drive copy.
+**Point à réconcilier :** le fichier `data/phase4/phase4_final_evaluation_summary.txt` indique une Macro Average Precision tactique de 61,93 %, tandis que la sortie du notebook Phase 4 exécuté le 11/12/2026 affiche 53,08 %. Cette métrique est donc volontairement exclue du tableau jusqu'à vérification à partir des prédictions sauvegardées.
 
-## Repository contents and current status
+## Structure du dépôt
 
-- `Phase5_Demo_Application.ipynb`: original Phase 5 notebook, preserved as historical project material. It contains 29 code cells. On 2026-12-11, all 37 saved outputs were removed from the GitHub copy and execution counts reset; the source cells were preserved. Hidden-runtime dependencies and Drive-specific diagnostics in source still require review.
-- `notebooks/Phase5_Demo_Application_Clean.ipynb`: cleaned Phase 5 application notebook. The user reports executing it in a Colab runtime on 2026-12-11: Drive/GPU setup, checkpoint loading, dataset/prior reconstruction, output-shape checks, alert inference, Gradio launch, and a UI prediction test all completed. The notebook committed to GitHub has no saved execution outputs, so this runtime test is user-reported evidence rather than an independently replayable run.
-- `docs/phase5_notebook_audit.md`: static findings on the original notebook and the subsequent clean-notebook test record.
-- `src/` and `tests/`: documentation placeholders only; reusable source modules and automated tests have not yet been added.
-- Dataset files and model checkpoints are intentionally not committed.
+- `notebooks/` : notebooks des phases 2, 3, 4 et 5, avec leurs statuts précisés dans `notebooks/README.md`.
+- `data/phase4/` : alertes synthétiques, prédictions et résultats de l'évaluation OOD.
+- `docs/` : méthodologie, synthèse des résultats et notes d'audit.
+- `configs/` : configuration d'exemple sans secrets.
+- `src/` : emplacement prévu pour le code source réutilisable ; aucun module applicatif n'y est encore implémenté.
+- `tests/` : emplacement prévu pour les tests automatisés ; aucun test automatisé n'y est encore implémenté.
 
-The reported research metrics remain pending independent reproduction from saved predictions and original experiment artifacts.
+Les datasets complets et les checkpoints du modèle ne sont pas inclus dans le dépôt.
 
-## Planned structure
+## Limites
 
-- `notebooks/`: cleaned, documented phase notebooks.
-- `src/`: reusable model, preprocessing, evaluation, and application code (not yet implemented).
-- `configs/`: non-secret example configuration.
-- `tests/`: lightweight validation tests (not yet implemented).
-- `docs/`: methodology, results, limitations, and audit notes.
-- `data/`: documentation only by default; datasets are excluded unless redistribution rights are verified.
+- Le jeu OOD comprend seulement 50 alertes synthétiques.
+- Les données d'entraînement sont de type question-réponse CTI et diffèrent du format des alertes SIEM.
+- Les résultats OOD ne doivent pas être généralisés aux environnements SOC réels.
+- Les scores du modèle ne sont pas des probabilités de confiance calibrées.
+- Les métriques rapportées doivent encore faire l'objet d'une reproduction indépendante à partir des artefacts expérimentaux originaux.
+- La démonstration Phase 5 a été exécutée dans l'environnement Colab de l'utilisatrice ; cette exécution n'a pas encore été reproduite indépendamment dans un environnement vierge.
 
-## Safety and data policy
+## Reproductibilité et sécurité
 
-- Never commit model checkpoints (`.pt`, `.pth`, `.ckpt`), credentials, API tokens, private keys, or personal data.
-- Do not commit the full CTI dataset until its license and redistribution terms have been checked.
-- Synthetic alert CSVs remain excluded by default until reviewed and explicitly selected.
-- [x] Remove all 37 saved outputs from the root original notebook on GitHub; execution counts reset (2026-12-11). Source-level Drive paths and assumptions still require review.
-- The GitHub copy of the original notebook no longer contains saved outputs. The removed Drive identifiers were account-specific metadata, not authentication tokens.
+Avant toute publication finale :
+- documenter les versions exactes des dépendances ;
+- vérifier la provenance et les licences des données ;
+- reproduire les métriques depuis les prédictions et artefacts originaux ;
+- effectuer un test complet dans un environnement vierge ;
+- ne jamais publier de checkpoints, identifiants, clés API, tokens ou données personnelles.
 
-## Reproducibility
+## Statut
 
-The clean Phase 5 notebook was tested in the user's Colab session, but a fully independent fresh-runtime replay has not been performed by the reviewer. Exact dependency versions, dataset/checkpoint provenance, and reproduction of the research metrics still need to be documented and checked against the original experiment artifacts.
-
-## Project status
-
-Phases 1–5 have been implemented in the working project. The Phase 5 demo has passed a user-reported Colab execution and UI smoke test. The repository still needs public-release hygiene, reproducibility evidence for the research metrics, dependency pinning, source/test implementation, and independent technical/scientific review before final submission.
+Les notebooks et les artefacts documentaires des phases 2 à 5 sont présents dans le dépôt. Le projet nécessite encore une vérification indépendante de la reproductibilité, la résolution de l'écart de métrique Phase 4 et l'implémentation des modules et tests prévus.
