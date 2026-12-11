@@ -20,9 +20,9 @@ The original notebook received a static inspection. The cleaned notebook was exe
 5. The model-reconstruction cell uses `NUM_TECHNIQUES` and `NUM_TACTICS`; these names are not visibly initialized elsewhere in the original notebook source.
 6. Cell 22 references `test_inputs`, which is not created in any other visible cell.
 7. A visible `device = ...` assignment does not appear in the original notebook source, although later cells use `device`.
-8. The original notebook uses personal Google Drive paths and includes Drive API folder/file identifiers in saved outputs. These identifiers are not authentication tokens, but are unnecessary account-specific metadata for a public repository.
+8. The original notebook uses personal Google Drive paths. Its GitHub copy was sanitized on 2026-12-11: all 37 saved outputs (including Drive identifiers) were removed and execution counts reset. The 29 cells and source code were preserved. The user's local copy was not modified.
 9. A static scan found no obvious common API-token, password, or private-key patterns. This is not a guarantee that every possible secret format is absent.
-10. The original notebook has 37 saved outputs. These include Drive folder/file IDs, personal Drive paths, file inventory information, and checkpoint file sizes. Preserve the original locally as historical evidence, but do not publish this unsanitized copy in a public repository.
+10. Before sanitization, the original notebook had 37 saved outputs, including Drive folder/file IDs, personal Drive paths, file inventory information, and checkpoint sizes. Those outputs have been removed from the GitHub copy; all 29 cells remain.
 
 ## Cleaned notebook — structure and static checks
 
@@ -56,7 +56,7 @@ These checks demonstrate a successful user-reported Colab smoke test for the cle
 - The test used a single illustrative alert. It is a smoke test, not a systematic evaluation.
 - The interface displays raw model scores that are not calibrated confidence estimates.
 - The Gradio 6 warning about moving `theme` from `Blocks` to `launch()` is non-blocking but should be cleaned up.
-- The original notebook's saved outputs expose Google Drive identifiers and should be removed from any public release copy.
+- [x] The original notebook's 37 saved outputs were removed from the GitHub copy; execution counts were reset (2026-12-11).
 - The research metrics in `docs/results_summary.md` remain pending independent reproduction from saved predictions and original experiment artifacts.
 
 ## Status
@@ -64,7 +64,7 @@ These checks demonstrate a successful user-reported Colab smoke test for the cle
 - [x] Original notebook statically inspected.
 - [x] Clean notebook created and structurally validated.
 - [x] User-reported Colab execution and UI smoke test completed.
-- [ ] Sanitized public copy of the original notebook prepared.
+- [x] GitHub copy of the original notebook sanitized without changing source cells or the user's local copy.
 - [ ] Clean notebook execution outputs or a reproducible execution log archived without personal identifiers.
 - [ ] Research metrics independently reproduced from saved predictions.
 - [ ] Dependency versions pinned and documented.
