@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+
+# Model weights and large artifacts
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+*.h5
+*.keras
+
+# Data files: add only reviewed/licensed files explicitly
+*.csv
+*.tsv
+*.parquet
+*.jsonl
+data/*
+!data/README.md
+!data/.gitkeep
+
+# Notebook outputs / local experiment artifacts
+outputs/
+runs/
+checkpoints/
+wandb/
+mlruns/
+logs/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local paths and temporary files
+*.log
+*.tmp
