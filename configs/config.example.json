@@ -4,7 +4,7 @@
   "num_techniques": 529,
   "num_tactics": 14,
   "technique_logit_adjustment_alpha": 0.63,
-  "tactic_threshold": 0.5,
+  "tactic_threshold": 0.32,
   "batch_size": 8,
   "device": "auto",
   "paths": {
