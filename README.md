@@ -54,7 +54,7 @@ L'évaluation Phase 4 utilise 50 alertes synthétiques. Elle constitue une expé
 - `docs/` : méthodologie, synthèse des résultats et notes d'audit.
 - `configs/` : configuration d'exemple sans secrets.
 - `src/` : emplacement prévu pour le code source réutilisable ; aucun module applicatif n'y est encore implémenté.
-- `tests/` : emplacement prévu pour les tests automatisés ; aucun test automatisé n'y est encore implémenté.
+- `tests/` : tests de cohérence des artefacts CSV de la Phase 4.
 
 Les datasets complets et les checkpoints du modèle ne sont pas inclus dans le dépôt.
 
@@ -67,13 +67,23 @@ Les datasets complets et les checkpoints du modèle ne sont pas inclus dans le d
 - Les métriques rapportées doivent encore faire l'objet d'une reproduction indépendante à partir des artefacts expérimentaux originaux.
 - La démonstration Phase 5 a été exécutée dans l'environnement Colab de l'utilisatrice ; cette exécution n'a pas encore été reproduite indépendamment dans un environnement vierge.
 
+## Vérification locale
+
+Depuis la racine du dépôt, exécuter les contrôles de cohérence des artefacts Phase 4 :
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Ces tests vérifient les CSV et les métriques recalculables à partir des prédictions sauvegardées ; ils ne relancent pas l'inférence ni l'entraînement.
+
 ## Reproductibilité et sécurité
 
 Avant toute publication finale :
 - documenter les versions exactes des dépendances ;
 - vérifier la provenance et les licences des données ;
 - reproduire les métriques depuis les prédictions et artefacts originaux ;
-- effectuer un test complet dans un environnement vierge ;
+- exécuter les tests ajoutés et effectuer un test complet dans un environnement vierge ;
 - ne jamais publier de checkpoints, identifiants, clés API, tokens ou données personnelles.
 
 ## Statut
