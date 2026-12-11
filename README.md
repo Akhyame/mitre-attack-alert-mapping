@@ -65,7 +65,7 @@ Les datasets complets et les checkpoints du modèle ne sont pas inclus dans le d
 - Les résultats OOD ne doivent pas être généralisés aux environnements SOC réels.
 - Les scores du modèle ne sont pas des probabilités de confiance calibrées.
 - Les métriques rapportées doivent encore faire l'objet d'une reproduction indépendante à partir des artefacts expérimentaux originaux.
-- La démonstration Phase 5 a été exécutée avec succès dans Google Colab le 11/12/2026 avant l'audit du seuil tactique : chargement des deux checkpoints, vérification des dimensions de sortie, inférence de test et lancement de l'interface Gradio. Le code a depuis été corrigé pour utiliser le seuil de validation 0,32 ; cette version corrigée doit encore être réexécutée. La vérification initiale ne constitue pas une reproduction indépendante dans un environnement vierge.
+- La démonstration Phase 5 corrigée a été réexécutée dans Google Colab le 11/12/2026 : chargement des deux checkpoints, exécution complète du notebook, lancement de l'interface Gradio et deux tests fonctionnels manuels. Le message de seuil affiche désormais correctement 0,32. Ces tests vérifient le fonctionnement de la démonstration, pas la justesse sémantique des prédictions ni la reproductibilité indépendante dans un environnement vierge. Le détail est consigné dans `docs/phase5_functional_tests.md`.
 
 ## Vérification locale
 
@@ -88,4 +88,4 @@ Avant toute publication finale :
 
 ## Statut
 
-Les notebooks et les artefacts documentaires des phases 2 à 5 sont présents dans le dépôt. Le notebook canonique Phase 5 a été nettoyé et son exécution complète, y compris l'interface Gradio, a été vérifiée dans Google Colab le 11/12/2026. L'écart apparent de Macro Average Precision Phase 4 est expliqué par deux périmètres de moyenne et les contrôles de cohérence des artefacts Phase 4 sont disponibles dans `tests/`. La reproduction indépendante de l'ensemble des expériences et l'implémentation des modules applicatifs restent à réaliser.
+Les notebooks et les artefacts documentaires des phases 2 à 5 sont présents dans le dépôt. Le notebook canonique Phase 5 a été nettoyé et sa version corrigée a été réexécutée avec succès dans Google Colab le 11/12/2026 ; deux tests fonctionnels manuels sont documentés dans `docs/phase5_functional_tests.md`. L'écart apparent de Macro Average Precision Phase 4 est expliqué par deux périmètres de moyenne et les contrôles de cohérence des artefacts Phase 4 sont disponibles dans `tests/`. La reproduction indépendante de l'ensemble des expériences et l'implémentation des modules applicatifs restent à réaliser.
