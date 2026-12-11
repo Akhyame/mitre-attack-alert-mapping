@@ -1,8 +1,9 @@
-# Initial dependency list based on the Phase 5 Colab environment.
-# Re-pin exact versions after reviewing the original notebooks and validating a clean install.
-torch
-transformers
-pandas
-numpy
-scikit-learn
-gradio
+# Validated with the Phase 5 Google Colab environment (Python 3.13.18, Tesla T4).
+# PyTorch was provided by the Colab CUDA runtime: 2.14.1+cu130.
+# For local use, install a PyTorch build compatible with your OS and CUDA first.
+torch==2.14.1
+transformers==5.24.1
+pandas==2.2.3
+numpy==2.4.6
+scikit-learn==1.6.1
+gradio==6.33.0
