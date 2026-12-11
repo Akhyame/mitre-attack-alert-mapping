@@ -1,6 +1,6 @@
-# Results summary (pending reproducibility audit)
+# Results summary (partial reproducibility audit)
 
-These values are transcribed from the project records and must be rechecked against the original notebooks and saved predictions before publication.
+These values are transcribed from the project records. The Phase 4 tactic Macro Average Precision conventions have been reconciled against the executed notebook and saved evaluation summary; the remaining research metrics still require independent reproduction before publication.
 
 ## In-distribution
 
