@@ -42,8 +42,10 @@ L'évaluation Phase 4 utilise 50 alertes synthétiques. Elle constitue une expé
 | Tactiques | Macro-F1 | 34,15 % |
 | Tactiques | Subset accuracy | 38 % |
 | Tactiques | Hamming loss | 7 % |
+| Tactiques | Macro Average Precision (12 classes avec positifs) | 61,93 % |
+| Tactiques | Macro Average Precision (14 classes, dont 2 sans positifs) | 53,08 % |
 
-**Point à réconcilier :** le fichier `data/phase4/phase4_final_evaluation_summary.txt` indique une Macro Average Precision tactique de 61,93 %, tandis que la sortie du notebook Phase 4 exécuté le 11/12/2026 affiche 53,08 %. Cette métrique est donc volontairement exclue du tableau jusqu'à vérification à partir des prédictions sauvegardées.
+**Clarification de la Macro Average Precision :** les deux valeurs sont cohérentes et correspondent à deux conventions de moyenne. Le notebook calcule la moyenne sur les 14 tactiques ; les deux classes sans exemple positif contribuent avec une AP nulle, ce qui donne 53,08 %. Le fichier de synthèse calcule la moyenne uniquement sur les 12 tactiques ayant au moins un exemple positif, ce qui donne 61,93 %. Les deux valeurs sont documentées dans le tableau avec leur périmètre. Cela ne remplace pas la reproduction indépendante de l'ensemble des expériences.
 
 ## Structure du dépôt
 
