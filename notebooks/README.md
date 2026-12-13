@@ -5,8 +5,9 @@ Ce dossier regroupe les notebooks de préparation des données, d'entraînement,
 ## Parcours principal
 
 1. `01_Phase2_Dataset_Audit.ipynb` : audit et préparation du dataset de la Phase 2.
-2. `03_Phase3_Model_Training.ipynb` : entraînement et évaluation des modèles de la Phase 3.
-3. `03B_Phase3_MultiLabel_Techniques_Experiment.ipynb` : expérience indépendante pour tester les techniques en multi-label, avec agrégation par question normalisée à l'intérieur de chaque partition. Le baseline CE reste inchangé.\n4. `04_Phase4_OOD_Evaluation_Reconstructed.ipynb` : reconstruction documentaire de l'évaluation Phase 4 à partir des artefacts sauvegardés ; ne relance pas l'inférence originale.
+2. `03_Phase3_Model_Training.ipynb` : notebook historique contenant plusieurs expériences successives ; à conserver comme trace, pas comme parcours de reproduction propre.
+3. `03_Phase3_Weighted_CE_Reproducible.ipynb` : nouveau pipeline structuré pour réentraîner le modèle Weighted CrossEntropy + Logit Adjustment depuis le CSV préparé. Il utilise une nouvelle destination de sauvegarde et ne remplace aucun checkpoint historique.
+4. `03B_Phase3_MultiLabel_Techniques_Experiment.ipynb` : expérience indépendante pour tester les techniques en multi-label, avec agrégation par question normalisée à l'intérieur de chaque partition. Le baseline CE reste inchangé.\n4. `04_Phase4_OOD_Evaluation_Reconstructed.ipynb` : reconstruction documentaire de l'évaluation Phase 4 à partir des artefacts sauvegardés ; ne relance pas l'inférence originale.
 5. `04_Phase4_OOD_Evaluation_Reconstructed_Executed_Colab.ipynb` : copie exécutée dans Colab, avec les sorties enregistrées.
 6. `05_Phase5_Demo_Application.ipynb` : notebook canonique de démonstration Phase 5. C'est le notebook à ouvrir pour lancer l'application.
 
@@ -14,7 +15,7 @@ L'ancien notebook de démonstration à la racine a été retiré de la branche p
 
 ## Phase 3 — reproductibilité
 
-L'audit de reproductibilité et les précautions d'exécution de la Phase 3 sont documentés dans [`docs/phase3_reproducibility_audit.md`](../docs/phase3_reproducibility_audit.md). Le notebook Phase 3 actuel reste une trace historique de plusieurs expériences ; il n'est pas encore certifié reproductible de bout en bout. Le modèle de référence Weighted CE + Logit Adjustment et ses checkpoints ne sont pas modifiés.
+L'audit de reproductibilité et les précautions d'exécution de la Phase 3 sont documentés dans [`docs/phase3_reproducibility_audit.md`](../docs/phase3_reproducibility_audit.md). Le notebook historique reste inchangé. Le nouveau notebook propre fournit un pipeline de réentraînement autonome, mais il n'est pas encore certifié tant qu'il n'a pas été exécuté intégralement dans un runtime Colab vierge. Il entraîne de nouveaux poids et ne prétend pas restaurer à l'identique les checkpoints historiques.
 
 ## Vérification de la démonstration Phase 5
 
