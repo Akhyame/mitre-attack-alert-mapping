@@ -7,7 +7,8 @@ Ce dossier regroupe les notebooks de préparation des données, d'entraînement,
 1. `01_Phase2_Dataset_Audit.ipynb` : audit et préparation du dataset de la Phase 2.
 2. `03_Phase3_Model_Training.ipynb` : notebook historique contenant plusieurs expériences successives ; à conserver comme trace, pas comme parcours de reproduction propre.
 3. `03_Phase3_Weighted_CE_Reproducible.ipynb` : nouveau pipeline structuré pour réentraîner le modèle Weighted CrossEntropy + Logit Adjustment depuis le CSV préparé. Il utilise une nouvelle destination de sauvegarde et ne remplace aucun checkpoint historique.
-4. `03B_Phase3_MultiLabel_Techniques_Experiment.ipynb` : expérience indépendante pour tester les techniques en multi-label, avec agrégation par question normalisée à l'intérieur de chaque partition. Le baseline CE reste inchangé.\n4. `04_Phase4_OOD_Evaluation_Reconstructed.ipynb` : reconstruction documentaire de l'évaluation Phase 4 à partir des artefacts sauvegardés ; ne relance pas l'inférence originale.
+4. `03B_Phase3_MultiLabel_Techniques_Experiment.ipynb` : expérience indépendante pour tester les techniques en multi-label, avec agrégation par question normalisée à l'intérieur de chaque partition. Le baseline CE reste inchangé.
+5. `04_Phase4_OOD_Evaluation_Reconstructed.ipynb` : reconstruction documentaire de l'évaluation Phase 4 à partir des artefacts sauvegardés ; ne relance pas l'inférence originale.
 6. `04_Phase4_OOD_Evaluation_Reconstructed_Executed_Colab.ipynb` : copie exécutée dans Colab, avec les sorties enregistrées.
 7. `05_Phase5_Demo_Application.ipynb` : notebook canonique de démonstration Phase 5. C'est le notebook à ouvrir pour lancer l'application.
 
