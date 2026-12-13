@@ -49,6 +49,8 @@ Threshold selection was performed on validation data only.
 
 ## Final test results
 
+The Phase 3B model was evaluated on the 2,005 grouped test samples.
+
 | Metric | Test result |
 |---|---:|
 | Threshold | 0.40 |
@@ -69,15 +71,41 @@ Threshold selection was performed on validation data only.
 | 5 | 0.2257 | 0.2259 |
 | 10 | 0.2923 | 0.2928 |
 
-## Interpretation and decision
+## Fair comparison with the Phase 3 baseline
 
-The experiment completed successfully, but its threshold-based test performance is weak: micro-F1 is **0.1324**, and macro-F1 over all 529 classes is **0.0057**. The ranking metrics show that the correct technique appears among the top five predictions in about **22.59%** of test samples.
+To make the comparison directly comparable, the Phase 3 baseline was also evaluated on the same grouped test set: **2,005 samples**, using the same **529-technique vocabulary** and the same ground-truth label matrix. Both models' ranking metrics were calculated from their technique logits, ranking all 529 techniques for each sample.
 
-The Phase 3 baseline remains the selected main model. The Phase 3B multi-label model is retained as a separate comparative experiment and is not promoted to the Phase 5 demo.
+### Ranking comparison
 
-### Comparison caveat
+| Metric | Phase 3 baseline | Phase 3B multi-label |
+|---|---:|---:|
+| Recall@1 | **0.1229** | 0.1102 |
+| Recall@3 | **0.2531** | 0.1970 |
+| Recall@5 | **0.3496** | 0.2257 |
+| Recall@10 | **0.4259** | 0.2923 |
+| Hit@1 | **0.1232** | 0.1102 |
+| Hit@3 | **0.2534** | 0.1970 |
+| Hit@5 | **0.3501** | 0.2259 |
+| Hit@10 | **0.4264** | 0.2928 |
 
-The Phase 3B experiment evaluates grouped `normalized_question` samples (2,005 test groups), whereas the original Phase 2 test partition contains 2,015 rows. The baseline and Phase 3B results therefore should not be described as a perfectly like-for-like comparison unless the baseline is also evaluated on the same grouped test examples with the same metric definitions.
+The Phase 3 baseline performs better on all reported ranking metrics. For example, its Recall@5 is **0.3496**, compared with **0.2257** for Phase 3B.
+
+The baseline's threshold-free top-1 results on this grouped test set were:
+
+| Metric | Phase 3 baseline top-1 |
+|---|---:|
+| Micro precision | 0.1232 |
+| Micro recall | 0.1226 |
+| Micro-F1 | 0.1229 |
+| Macro-F1 (all 529 classes) | 0.0026 |
+
+### Interpretation and comparison caveat
+
+The ranking comparison is like-for-like: same grouped test examples, same label vocabulary, and same Recall@K / Hit@K definitions.
+
+The threshold-based Phase 3B metrics (threshold 0.40) and the baseline's top-1 metrics use different prediction policies. Phase 3B can predict multiple techniques per sample, whereas baseline top-1 always selects one technique. Therefore, their threshold-based/binary F1 values should not be interpreted as a direct comparison of identical decision rules. The ranking metrics above provide the direct comparison of how well each model orders the candidate techniques.
+
+On this evaluation, the multi-label formulation did not improve technique ranking. The Phase 3 baseline remains the selected main model. Phase 3B is retained as a separate comparative experiment and is not promoted to the Phase 5 demo.
 
 ## Reproducibility and artifacts
 
@@ -87,4 +115,4 @@ The Phase 3B experiment evaluates grouped `normalized_question` samples (2,005 t
 
 ## Conclusion
 
-This experiment provides a documented alternative formulation for technique prediction. Based on the observed test metrics, it is retained for analysis only; the original Phase 3 baseline remains the project’s main technique-prediction model.
+The Phase 3B experiment provides a documented alternative formulation for technique prediction. Its threshold-based test micro-F1 is **0.1324**, while its ranking metrics are below those of the Phase 3 baseline on the same grouped test set. The original Phase 3 baseline therefore remains the project's main technique-prediction model.
