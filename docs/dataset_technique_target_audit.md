@@ -48,3 +48,16 @@ Do not replace the current checkpoint unless the new approach produces a reliabl
 ## 5. Conclusion
 
 A credible improvement path has been identified: test whether aggregating repeated normalized descriptions into multi-technique targets better matches the annotation structure. This remains a hypothesis to evaluate, not a proven fix. The existing model and reported metrics remain the baseline.
+
+## 6. Phase 3 execution-output verification
+
+The saved execution outputs confirm that the single-label extraction completed successfully:
+
+- 529 unique technique labels and 529 mapped class indices.
+- The extraction function rejects any individual row containing other than exactly one technique; no exception occurred in the saved run.
+- The 70 multi-technique groups arise across repeated rows sharing the same normalized question, not from multi-label values inside an individual row.
+- The 154 rows are distributed as 110 train, 24 validation, and 20 test rows.
+
+Therefore, the precise issue is **repeated identical normalized input with different single-label targets**, rather than the CE pipeline silently discarding extra labels from a multi-label row. The group-aware split keeps each repeated-question group within one partition, but the rows inside that partition still provide different targets for the same normalized text.
+
+This distinction is important when designing the next experiment: aggregate the labels at normalized-question-group level within each partition, then train a separate multi-label technique head. Keep the original row-level CE checkpoint and test metrics unchanged as the baseline.
