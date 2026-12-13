@@ -12,6 +12,10 @@ Ce dossier regroupe les notebooks de préparation des données, d'entraînement,
 
 L'ancien notebook de démonstration à la racine a été retiré de la branche principale : il contenait un identifiant Google Drive codé en dur et des opérations Drive de déplacement. Le code historique reste consultable dans l'historique Git. Il ne fait pas partie du parcours principal. La copie strictement identique de travail a été supprimée pour éviter un doublon.
 
+## Phase 3 — reproductibilité
+
+L'audit de reproductibilité et les précautions d'exécution de la Phase 3 sont documentés dans [`docs/phase3_reproducibility_audit.md`](../docs/phase3_reproducibility_audit.md). Le notebook Phase 3 actuel reste une trace historique de plusieurs expériences ; il n'est pas encore certifié reproductible de bout en bout. Le modèle de référence Weighted CE + Logit Adjustment et ses checkpoints ne sont pas modifiés.
+
 ## Vérification de la démonstration Phase 5
 
 L'exécution complète du notebook canonique a été vérifiée dans une session Google Colab le 11/12/2026 :
